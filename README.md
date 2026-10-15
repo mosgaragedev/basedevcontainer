@@ -148,7 +148,7 @@ you'll need to be sure you've done a `helm repo add` for any private registry on
 first, you can do that with:
 
 ```bash
-helm repo add artifactory ${REGISTRY_URL} --username=${YOUR_OHIO_ID}
+helm repo add artifactory ${REGISTRY_URL} --username=${YOUR_ID}
 ```
 
 Your password must be an API key or personal access token, not your Ohio password. Note
@@ -180,7 +180,7 @@ in your repository that looks like the following:
 ```json
 {
     "name": "Devcontainer",
-    "image": "ghcr.io/ohioit/vscode-devcontainer-base",
+    "image": "ghcr.io/mosgaragedev/vscode-devcontainer-base",
     "features": {
         "ghcr.io/devcontainers/features/docker-outside-of-docker": {}
     },
@@ -231,7 +231,7 @@ instead of using the image directly:
 Then, create a `Dockerfile` in `.devcontainer` using the base image, like this:
 
 ```dockerfile
-FROM docker.artifactory.oit.ohio.edu/ais/vscode-devcontainer-base:VERSION
+FROM docker.artifactory.dev.mosgarage.xyz/ais/vscode-devcontainer-base:VERSION
 
 # Customize the image as root
 
@@ -275,7 +275,7 @@ sudo cp "${HOST_HOME}/.p10k.zsh" /home/vscode/.p10k.zsh
 sudo chown vscode:vscode /home/vscode/.p10k.zsh
 ```
 
-This might be placed in the directory `/home/username/.devcontainer/hooks.d/post-start/p10k.sh`.
+This might be placed in the directory `/home/mosgaragedev/.devcontainer/hooks.d/post-start/p10k.sh`.
 
 ## Other Usages
 
